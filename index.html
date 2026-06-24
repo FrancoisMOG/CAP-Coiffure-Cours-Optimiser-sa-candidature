@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimiser sa candidature - CAP Coiffure</title>
+    <meta name="description" content="Cours complet : Optimiser sa candidature dans les métiers de la coiffure (CAP Coiffure).">
+
+    <!-- Importation des polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            /* Palette de couleurs "Univers Coiffure" */
+            --color-bg: #FDFBF7;
+            --color-text: #3E3B3A;
+            --color-primary: #A67B5B;
+            --color-primary-dark: #8B603F;
+            --color-accent: #E6CCB2;
+            --color-white: #FFFFFF;
+            --color-error: #C05650;
+            --color-success: #5B8A72;
+            
+            /* Typographie */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+
+            /* Espacement */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            
+            /* Autres */
+            --border-radius: 8px;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.05);
+            --shadow-hover: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: --font-body, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-family: var(--font-body);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-text);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section-padding {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        /* --- HEADER & HERO --- */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                gap: var(--spacing-md);
+            }
+            .nav-links a {
+                font-size: 0.95rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: color 0.3s ease;
+            }
+            .nav-links a:hover {
+                color: var(--color-primary);
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-accent) 100%);
+            text-align: center;
+            padding: 6rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto var(--spacing-md);
+            color: var(--color-text);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-scroll, .btn-pdf, .btn-quiz {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-scroll {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-pdf {
+            background-color: #333333;
+            color: white;
+            border: 1px solid #333;
+        }
+
+        .btn-quiz {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-scroll:hover, .btn-pdf:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-quiz:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        /* --- AUDIO PLAYER STYLING --- */
+        .audio-wrapper {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        audio {
+            width: 100%;
+            height: 30px;
+            outline: none;
+        }
+
+        /* --- CARDS STYLES --- */
+        .card {
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            border-top: 3px solid transparent;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+            border-top: 3px solid var(--color-primary);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+        }
+
+        .icon-box svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        /* --- SECTIONS SPECIFIC --- */
+        .highlight-box {
+            background-color: #FEF2F2;
+            border-left: 4px solid var(--color-error);
+            padding: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+            font-size: 0.95rem;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .highlight-box strong {
+            color: var(--color-error);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .tag {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .info-block {
+            background-color: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .sector-card {
+            text-align: center;
+            background: var(--color-white);
+            border: 1px solid #eee;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+        }
+        .sector-card h3 {
+            color: var(--color-primary);
+            font-size: 1.25rem;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        .skill-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        details {
+            background: var(--color-white);
+            margin-bottom: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+        
+        summary {
+            padding: var(--spacing-sm) var(--spacing-md);
+            cursor: pointer;
+            font-weight: bold;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fafafa;
+            transition: background 0.3s;
+        }
+
+        summary:hover {
+            background-color: var(--color-accent);
+        }
+        
+        summary::after {
+            content: "+";
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        
+        details[open] summary::after {
+            content: "-";
+        }
+
+        details p, details ul {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-top: 1px solid #eee;
+        }
+
+        /* --- SYNTHESIS FOOTER --- */
+        .synthesis-footer {
+            background-color: var(--color-primary-dark);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+        
+        .synthesis-footer h2 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .key-points {
+            display: grid;
+            gap: var(--spacing-md);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .point-item {
+            background: rgba(255,255,255,0.1);
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(5px);
+            text-align: left;
+        }
+
+        /* --- QUIZ MODAL (Conservé) --- */
+        .quiz-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .quiz-modal {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-quiz {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .quiz-option:hover { background: #f9f9f9; }
+        .quiz-option.correct { background: var(--color-success); color: white; border-color: var(--color-success); }
+        .quiz-option.wrong { background: var(--color-error); color: white; border-color: var(--color-error); }
+
+        /* --- MEDIA QUERIES --- */
+        @media (min-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .hero-actions { flex-direction: row; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">CAP Coiffure Pro</div>
+            <nav class="nav-links">
+                <a href="#attentes">Attentes</a>
+                <a href="#cv">Le CV</a>
+                <a href="#mail">Le Mail</a>
+                <a href="#preuves">Preuves</a>
+                <a href="#pratiques">Pratiques</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Optimiser sa candidature en coiffure</h1>
+            <p>Le secteur de la coiffure est un domaine technique, artistique, mais aussi réglementé. Ce cours a pour objectif d’aider les apprenants du CAP Coiffure à optimiser leur candidature pour intégrer durablement le marché du travail.</p>
+            
+            <div class="hero-actions">
+                <a href="#attentes" class="btn-scroll">Découvrir le cours</a>
+                
+                <!-- Bouton Téléchargement PDF -->
+                <a href="Optimiser sa candidature dans les métiers de la coiffure.pdf" class="btn-pdf" download>
+                    <svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg>
+                    Télécharger le PDF
+                </a>
+            </div>
+
+            <!-- Lecteur Audio -->
+            <div class="audio-wrapper" style="margin: 2rem auto 0;">
+                <audio controls>
+                    <source src="Optimiser sa candidature dans les métiers de la coiffure.m4a" type="audio/mp4">
+                    Votre navigateur ne supporte pas l'élément audio.
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Partie 1 : Les attentes spécifiques des employeurs -->
+        <section id="attentes" class="section-padding">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">💇‍♀️ Partie 1 — Les attentes des employeurs</h2>
+                
+                <div class="grid-2">
+                    <article class="card">
+                        <h3 style="border-bottom: 2px solid var(--color-primary); display:inline-block; padding-bottom:5px;">1.1 Compétences techniques</h3>
+                        <ul class="skill-list" style="margin-top: 1rem;">
+                            <li><strong>Coupes femmes/hommes</strong> — techniques de base, dégradé, carré, tondeuse.</li>
+                            <li><strong>Coloration et mèches</strong> — diagnostic, application, sécurité.</li>
+                            <li><strong>Coiffage et brushing</strong> — maîtrise des outils, finitions.</li>
+                            <li><strong>Hygiène et sécurité</strong> — désinfection, EPI, traçabilité.</li>
+                            <li><strong>Relation client</strong> — écoute, conseil, vente additionnelle.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3 style="border-bottom: 2px solid var(--color-primary); display:inline-block; padding-bottom:5px;">1.2 Qualités professionnelles</h3>
+                        <ul class="skill-list" style="margin-top: 1rem;">
+                            <li><strong>Rigueur et propreté</strong> — tenue, poste de travail, matériel.</li>
+                            <li><strong>Confidentialité</strong> — respect de la vie privée des clients.</li>
+                            <li><strong>Posture professionnelle</strong> — politesse, langage, attitude.</li>
+                            <li><strong>Vigilance</strong> — risques chimiques, brûlures, coupures.</li>
+                            <li><strong>Fiabilité</strong> — ponctualité, stabilité, respect des consignes.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div style="margin-top: var(--spacing-md);">
+                    <div class="info-block" style="border-left: 4px solid var(--color-primary);">
+                        <p><strong>🟦 À retenir :</strong> Les employeurs recherchent des coiffeurs techniques, soignés, attentifs et capables d’offrir une expérience client irréprochable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partie 2 : Construire un CV clair -->
+        <section id="cv" class="section-padding" style="background-color: #f8f5f2;">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">💇‍♀️ Partie 2 — Construire un CV professionnel</h2>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>2.1 Structure recommandée</h3>
+                        <ul class="skill-list">
+                            <li><strong>Identité professionnelle</strong> — coordonnées + mail professionnel.</li>
+                            <li><strong>Titre précis</strong> — « Coiffeuse diplômée CAP », « Coiffeur polyvalent ».</li>
+                            <li><strong>Compétences techniques</strong> — triées par spécialités.</li>
+                            <li><strong>Expériences ou stages</strong> — missions concrètes + résultats.</li>
+                            <li><strong>Certifications</strong> — hygiène, colorimétrie, coiffure événementielle.</li>
+                            <li><strong>Réalisations en formation</strong> — modèles, techniques, évaluations.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="info-block" style="margin-bottom: var(--spacing-sm);">
+                            <h4 style="color: var(--color-primary);">🟩 Exemples de formulations</h4>
+                            <p style="font-style: italic; font-size:0.95rem;">Coloration : diagnostic capillaire, préparation du mélange, application sécurisée, suivi du temps de pose.<br><br>
+                            Coupes femmes : carré, dégradé, effilé, finitions précises.<br><br>
+                            Relation client : accueil, écoute active, conseils personnalisés, vente de produits adaptés.</p>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <strong>🟥 Erreur fréquente</strong>
+                            « Réalisation de coupes » → trop vague.<br>
+                            👉 Préférer : « Coupe femme – carré dégradé, finitions précises, conseils de coiffage ».
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partie 3 : Rédiger un mail professionnel -->
+        <section id="mail" class="section-padding">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">💇‍♀️ Partie 3 — Le mail professionnel</h2>
+                
+                <div class="grid-2">
+                    <article class="card">
+                        <h3 style="border-bottom: 2px solid var(--color-primary); display:inline-block; padding-bottom:5px;">3.1 Structure du mail</h3>
+                        <ul class="skill-list" style="margin-top: 1rem;">
+                            <li><strong>Objet clair</strong> — « Candidature – Coiffeuse CAP – 2026 ».</li>
+                            <li><strong>Présentation courte</strong> — identité + formation.</li>
+                            <li><strong>Argument clé</strong> — compétences + posture professionnelle.</li>
+                            <li><strong>Pièces jointes</strong> — CV + certifications.</li>
+                            <li><strong>Signature professionnelle</strong> — simple et propre.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3 style="border-bottom: 2px solid var(--color-primary); display:inline-block; padding-bottom:5px;">🟩 Exemple de mail</h3>
+                        <p style="font-style: italic; font-size: 0.95rem; margin-top: 1rem;">Madame, Monsieur,</p>
+                        <p style="font-style: italic; font-size: 0.95rem;">Diplômée du CAP Métiers de la Coiffure, je vous propose ma candidature pour un poste de coiffeuse au sein de votre salon.</p>
+                        <p style="font-style: italic; font-size: 0.95rem;">Sérieuse, souriante et rigoureuse, je maîtrise les techniques de coupe, de coloration, de brushing ainsi que le conseil client.</p>
+                        <p style="font-style: italic; font-size: 0.95rem;">Vous trouverez ci-joint mon CV ainsi que mes certifications complémentaires.</p>
+                        <p style="font-style: italic; font-size: 0.95rem; margin-top: 1rem;">Cordialement,<br>Nom – Téléphone – Mail pro</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partie 4 : Valoriser ses preuves -->
+        <section id="preuves" class="section-padding" style="background-color: var(--color-accent);">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">💇‍♀️ Partie 4 — Valoriser ses preuves</h2>
+                <div class="grid-2">
+                    <div class="sector-card" style="text-align: left;">
+                        <h3 style="color: var(--color-text);">4.1 Preuves valorisables</h3>
+                        <ul class="skill-list">
+                            <li><strong>Certifications</strong> — hygiène, colorimétrie, coiffure événementielle.</li>
+                            <li><strong>Mises en situation</strong> — modèles, techniques réalisées, évaluations.</li>
+                            <li><strong>Photos de réalisations</strong> — coupes, brushings, coiffures.</li>
+                            <li><strong>Fiches techniques</strong> — démonstration de rigueur.</li>
+                            <li><strong>Résultats en formation</strong> — appréciations, compétences validées.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sector-card" style="text-align: left; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="color: var(--color-text);">🟦 Astuce</h3>
+                        <p>Un mini‑portfolio (5 photos max) peut faire la différence, s’il est propre, professionnel et cohérent avec le secteur réglementé de la coiffure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partie 5 : Bonnes pratiques -->
+        <section id="pratiques" class="section-padding">
+            <div class="container">
+                <h2 style="margin-bottom: var(--spacing-md);">💇‍♀️ Partie 5 — Bonnes pratiques pour se démarquer</h2>
+                <div class="grid-3">
+                    
+                    <article class="card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        </div>
+                        <h3>Hygiène & Règles</h3>
+                        <p>Respect strict des règles : désinfection, matériel, tenue.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <h3>Posture pro</h3>
+                        <p>Sourire, langage correct et tenue soignée en toutes circonstances.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                        </div>
+                        <h3>Confidentialité</h3>
+                        <p>Respect absolu de la vie privée et des habitudes des clients.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                        </div>
+                        <h3>Communication</h3>
+                        <p>Positive, basée sur l'écoute, la reformulation et les conseils.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        </div>
+                        <h3>Disponibilité</h3>
+                        <p>Adaptation aux pics d’activité, week‑ends et saisonnalité.</p>
+                    </article>
+                    
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: #eee; border-radius: 8px; text-align: center;">
+                    <p><strong>🟩 Exemple :</strong> « Sens du service et maîtrise des protocoles d’hygiène » → formulation très appréciée en salon.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Synthesis Footer -->
+    <footer class="synthesis-footer">
+        <div class="container">
+            <h2>Synthèse – Messages Clés</h2>
+            <div class="key-points">
+                <div class="point-item">
+                    <p>✔ <strong>Les employeurs recherchent :</strong> technicité, hygiène, posture professionnelle, sens du service.</p>
+                </div>
+                <div class="point-item">
+                    <p>✔ <strong>Votre CV doit être :</strong> clair, orienté coiffure, professionnel, illustré par des réalisations.</p>
+                </div>
+                <div class="point-item">
+                    <p>✔ <strong>Votre mail doit être :</strong> court, structuré, crédible, sans faute.</p>
+                </div>
+                <div class="point-item">
+                    <p>✔ <strong>Vos preuves doivent être :</strong> concrètes, visuelles, vérifiables.</p>
+                </div>
+                <div class="point-item">
+                    <p>✔ <strong>Votre posture doit refléter :</strong> sourire, respect, hygiène, professionnalisme.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="https://francoismog.github.io/CAP-Coiffure-Quiz-Optimiser-sa-candidature/" target="_blank" class="btn-quiz">
+                    <svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Tester vos connaissances (Quiz)
+                </a>
+            </div>
+
+            <p style="margin-top: var(--spacing-md); font-size: 0.8rem; opacity: 0.7;">© 2024 Formation CAP Coiffure - Document pédagogique</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Overlay (Conservé pour structure) -->
+    <div id="quiz-overlay" class="quiz-overlay">
+        <div class="quiz-modal">
+            <span class="close-quiz" onclick="closeQuiz()">&times;</span>
+            <h2 style="color: var(--color-primary);">Quiz : Optimiser sa candidature</h2>
+            <p style="margin-bottom: 1rem;">Testez vos connaissances.</p>
+            
+            <div id="quiz-content">
+                <div style="margin-bottom: 2rem;">
+                    <p><strong>1. Que doit absolument contenir l'objet du mail de candidature ?</strong></p>
+                    <span class="quiz-option" onclick="checkAnswer(this, false)">Une blague pour se démarquer</span>
+                    <span class="quiz-option" onclick="checkAnswer(this, true)">Le mot "Candidature", le diplôme et l'année</span>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <p><strong>2. Combien de photos maximum pour un mini-portfolio ?</strong></p>
+                    <span class="quiz-option" onclick="checkAnswer(this, false)">15 photos pour montrer tout ce qu'on sait faire</span>
+                    <span class="quiz-option" onclick="checkAnswer(this, true)">5 photos maximum, propres et professionnelles</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS (Conservé) -->
+    <script>
+        function openQuiz() {
+            document.getElementById('quiz-overlay').style.display = 'flex';
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-overlay').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const overlay = document.getElementById('quiz-overlay');
+            if (event.target == overlay) {
+                overlay.style.display = "none";
+            }
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+            });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+            }
+        }
+    </script>
+</body>
+</html>
